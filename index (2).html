@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十種價值觀，你是哪一種樂器？｜Schwartz 基本價值觀測驗</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* 自訂字體與典雅音樂廳主題樣式 */
+    :root {
+      --bg-navy: #0c1220;
+      --bg-card: #141d31;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --ivory: #faf6ed;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-navy);
+      color: var(--ivory);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 97, 140, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #090e1a 0%, #10182b 50%, #0b101d 100%);
+      min-height: 100vh;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 細緻五線譜背景裝飾 */
+    .staff-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 11px,
+        rgba(212, 175, 55, 0.07) 12px
+      );
+    }
+
+    /* 金色流光邊框與卡片質感 */
+    .concert-card {
+      background: linear-gradient(145deg, rgba(24, 34, 56, 0.92), rgba(15, 22, 38, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 248, 220, 0.1);
+      backdrop-filter: blur(12px);
+    }
+
+    /* 選項卡片互動動畫 */
+    .choice-card {
+      background: linear-gradient(160deg, rgba(30, 42, 68, 0.85), rgba(18, 26, 44, 0.95));
+      border: 1.5px solid rgba(212, 175, 55, 0.25);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .choice-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.18), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(243, 229, 171, 0.8);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18);
+    }
+
+    .choice-card:hover::before {
+      opacity: 1;
+    }
+
+    .choice-card:active {
+      transform: scale(0.98);
+    }
+
+    .choice-card.selected {
+      border-color: #f3e5ab;
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.26), rgba(30, 42, 68, 0.95));
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+    }
+
+    /* 主按鈕金箔光澤 */
+    .btn-gold {
+      background: linear-gradient(135deg, #e6c65b 0%, #c59b27 50%, #a87e16 100%);
+      color: #0b101d;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(197, 155, 39, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* 淡入上浮動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 樂器光暈脈動 */
+    @keyframes gentleGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.35)); }
+      50% { filter: drop-shadow(0 0 22px rgba(243, 229, 171, 0.6)); }
+    }
+
+    .instrument-glow {
+      animation: gentleGlow 3.5s ease-in-out infinite;
+    }
+
+    /* 進度條平滑過渡 */
+    .progress-fill {
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-900">
+
+  <!-- 頂部細緻裝飾線與音樂廳標頭 -->
+  <header class="w-full border-b border-amber-500/20 bg-slate-950/60 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <!-- 音符與圓環小徽章 -->
+        <svg class="w-6 h-6 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9.5" stroke-opacity="0.45" />
+          <path d="M10 16.5V7l6-1.5v9.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="8" cy="16.5" r="2" fill="currentColor" />
+          <circle cx="14" cy="15" r="2" fill="currentColor" />
+        </svg>
+        <span class="font-serif-tc text-sm sm:text-base font-bold tracking-wider text-amber-200/95">
+          生活與心理學｜集中報告
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- 音效開關（使用 Web Audio API 輕柔鋼琴/豎琴提示音，無外部音效檔） -->
+        <button id="soundToggleBtn" type="button" title="切換輕柔樂音回饋"
+          class="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-amber-400/30 text-amber-200/80 hover:bg-amber-400/10 transition">
+          <span id="soundIcon">🔔</span>
+          <span id="soundLabel" class="hidden sm:inline">樂音開啟</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- ==================== 1. 首頁（歡迎畫面） ==================== -->
+    <section id="introScreen" class="concert-card rounded-3xl p-6 sm:p-12 text-center relative overflow-hidden animate-fade-up">
+      <div class="staff-lines absolute inset-x-0 top-8 h-24 pointer-events-none opacity-60"></div>
+
+      <!-- 頂部標籤 -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs sm:text-sm tracking-widest mb-6">
+        <span>SCHWARTZ BASIC HUMAN VALUES</span>
+      </div>
+
+      <!-- 主標題 -->
+      <h1 class="font-serif-tc text-3xl sm:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-300 to-amber-100 leading-tight mb-4">
+        十種價值觀，<br class="sm:hidden" />你是哪一種樂器？
+      </h1>
+
+      <!-- 副標題 -->
+      <p class="text-amber-200/85 text-sm sm:text-lg font-medium mb-8">
+        基於 Schwartz 基本價值觀理論｜生活與心理學 集中報告
+      </p>
+
+      <!-- 樂團圓環視覺意象插圖 -->
+      <div class="max-w-xs mx-auto my-6 relative flex items-center justify-center">
+        <svg class="w-44 h-44 sm:w-52 sm:h-52 instrument-glow" viewBox="0 0 220 220" fill="none">
+          <!-- 外圈理論圓環 -->
+          <circle cx="110" cy="110" r="96" stroke="url(#goldRing)" stroke-width="1.5" stroke-dasharray="4 4" />
+          <circle cx="110" cy="110" r="78" stroke="rgba(212,175,55,0.28)" stroke-width="1" />
+          <!-- 四大象限十字軸線 -->
+          <line x1="110" y1="14" x2="110" y2="206" stroke="rgba(212,175,55,0.2)" stroke-width="1" />
+          <line x1="14" y1="110" x2="206" y2="110" stroke="rgba(212,175,55,0.2)" stroke-width="1" />
+          <!-- 10 個價值觀節點 -->
+          <g fill="#f3e5ab">
+            <circle cx="110" cy="32" r="4" />
+            <circle cx="156" cy="47" r="4" />
+            <circle cx="184" cy="86" r="4" />
+            <circle cx="184" cy="134" r="4" />
+            <circle cx="156" cy="173" r="4" />
+            <circle cx="110" cy="188" r="4" />
+            <circle cx="64" cy="173" r="4" />
+            <circle cx="36" cy="134" r="4" />
+            <circle cx="36" cy="86" r="4" />
+            <circle cx="64" cy="47" r="4" />
+          </g>
+          <!-- 中央高音譜記號藝術線條 -->
+          <path d="M114 58 C126 58, 130 74, 116 86 C100 100, 92 116, 104 132 C114 144, 132 138, 128 122 C125 110, 110 110, 108 122 C106 131, 114 136, 118 134 M115 52 L111 162 C110 170, 101 172, 98 165"
+                stroke="url(#goldRing)" stroke-width="3.5" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="goldRing" x1="0" y1="0" x2="220" y2="220">
+              <stop offset="0%" stop-color="#f3e5ab" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#9e7b1c" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- 測驗簡介卡片 -->
+      <div class="max-w-xl mx-auto bg-slate-900/65 border border-amber-400/20 rounded-2xl p-5 sm:p-6 text-left space-y-3 mb-8">
+        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+          現代生活中，每個人追求的目標看似相似，真正的差異在於心中的<span class="text-amber-300 font-semibold">「優先順序」</span>。
+        </p>
+        <div class="grid grid-cols-3 gap-2 pt-2 text-center border-t border-slate-700/70">
+          <div class="p-2">
+            <div class="text-amber-300 font-serif-tc font-bold text-lg sm:text-xl">15 題</div>
+            <div class="text-xs text-slate-400">生活情境二選一</div>
+          </div>
+          <div class="p-2 border-x border-slate-700/70">
+            <div class="text-amber-300 font-serif-tc font-bold text-lg sm:text-xl">約 3 分鐘</div>
+            <div class="text-xs text-slate-400">直覺取捨無對錯</div>
+          </div>
+          <div class="p-2">
+            <div class="text-amber-300 font-serif-tc font-bold text-lg sm:text-xl">10 種樂器</div>
+            <div class="text-xs text-slate-400">專屬價值觀圓環圖</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 開始測驗按鈕 -->
+      <button id="startQuizBtn" type="button"
+        class="btn-gold px-10 py-4 rounded-2xl text-base sm:text-lg tracking-wider inline-flex items-center gap-3 cursor-pointer">
+        <span>開始測驗</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+
+      <p class="text-xs text-slate-400 mt-5">
+        提示：每題請依第一直覺選出「對你而言更重要」的一項
+      </p>
+    </section>
+
+    <!-- ==================== 2. 測驗進行頁（15 題） ==================== -->
+    <section id="quizScreen" class="hidden concert-card rounded-3xl p-5 sm:p-10 relative">
+      <!-- 頂部進度列與題號 -->
+      <div class="mb-6 sm:mb-8">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-2.5">
+          <span class="text-amber-300 font-semibold tracking-wider">
+            第 <span id="currentQuestionNum" class="text-lg sm:text-xl font-serif-tc">1</span> / 15 題
+          </span>
+          <span id="progressPercentText" class="text-slate-400 font-mono">0%</span>
+        </div>
+        <!-- 進度條軌道 -->
+        <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-amber-500/20">
+          <div id="progressBarFill" class="progress-fill h-full bg-gradient-to-r from-amber-500 via-amber-300 to-yellow-200 rounded-full" style="width: 6.66%"></div>
+        </div>
+      </div>
+
+      <!-- 情境引導問題 -->
+      <div class="text-center mb-6 sm:mb-8">
+        <span class="inline-block text-xs tracking-widest text-amber-400/80 uppercase mb-2">Value Trade-off</span>
+        <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-amber-50">
+          如果必須做出取捨，哪一項對你更重要？
+        </h2>
+      </div>
+
+      <!-- 雙選項卡片容器（手機上下排列、桌機左右並排） -->
+      <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 my-4">
+        <!-- 由 JS 動態注入選項 A 與 B -->
+      </div>
+
+      <!-- 底部控制列（上一題返回修改） -->
+      <div class="mt-8 pt-4 border-t border-slate-700/60 flex items-center justify-between">
+        <button id="prevQuestionBtn" type="button"
+          class="px-4 py-2.5 rounded-xl text-sm text-slate-300 hover:text-amber-200 hover:bg-slate-800/80 border border-slate-700 transition disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>上一題</span>
+        </button>
+
+        <span class="text-xs text-slate-400">點擊選項即可進入下一題</span>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 測驗結果頁 ==================== -->
+    <section id="resultScreen" class="hidden space-y-6 sm:space-y-8 animate-fade-up">
+
+      <!-- 3.1 主要價值觀 ＆ 專屬樂器主視覺卡片 -->
+      <div class="concert-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="staff-lines absolute inset-x-0 top-6 h-28 pointer-events-none opacity-45"></div>
+
+        <div class="text-center mb-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs tracking-widest">
+            你的核心價值觀共鳴樂器
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <!-- 左側：客製化 SVG 樂器插畫框 -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center">
+            <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gradient-to-b from-amber-400/15 via-slate-800/70 to-slate-950/90 border border-amber-400/35 flex items-center justify-center p-5 shadow-2xl relative">
+              <div class="absolute inset-2 rounded-full border border-dashed border-amber-300/20"></div>
+              <div id="primaryInstrumentSvg" class="w-full h-full flex items-center justify-center instrument-glow">
+                <!-- 動態注入專屬樂器 SVG -->
+              </div>
+            </div>
+            <div id="primaryScoreBadge" class="mt-3 px-3.5 py-1 rounded-full bg-slate-900 border border-amber-400/30 text-xs text-amber-200">
+              得分：3 / 3 分
+            </div>
+          </div>
+
+          <!-- 右側：價值觀名稱、樂器、理由與鼓勵文字 -->
+          <div class="md:col-span-7 text-center md:text-left space-y-4">
+            <div>
+              <p id="primaryTendencyTag" class="text-xs sm:text-sm text-amber-400 font-medium tracking-wider mb-1">
+                所屬傾向：自我超越
+              </p>
+              <h2 class="font-serif-tc text-3xl sm:text-4xl font-black text-amber-100 tracking-wide">
+                <span id="primaryValueName">普遍性</span>
+                <span class="text-amber-400 mx-1.5">｜</span>
+                <span id="primaryInstrumentName" class="text-amber-300">雙簧管</span>
+              </h2>
+              <p id="primaryEnglishName" class="text-sm text-slate-400 italic font-serif-tc mt-1">
+                Universalism
+              </p>
+            </div>
+
+            <!-- 樂器對應理由 -->
+            <div class="bg-slate-900/75 border-l-4 border-amber-400 rounded-r-2xl p-4">
+              <div class="text-xs text-amber-300/80 font-semibold mb-1">樂器特質對應</div>
+              <p id="primaryReasonText" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                為全團定音，帶著大家朝同一個理想前進
+              </p>
+            </div>
+
+            <!-- 專屬鼓勵文字 -->
+            <div class="bg-gradient-to-r from-amber-500/10 to-transparent border border-amber-400/20 rounded-2xl p-4 sm:p-5">
+              <p id="primaryEncourageText" class="font-serif-tc text-base sm:text-lg text-amber-100 leading-relaxed">
+                「你在乎公平、多元與這個世界。你的信念，能讓別人找到方向。」
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 第二優先價值觀區塊 -->
+        <div class="mt-8 pt-6 border-t border-amber-400/20">
+          <div class="bg-slate-900/65 border border-slate-700/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+            <div id="secondaryInstrumentSvg" class="w-16 h-16 shrink-0 rounded-2xl bg-slate-800/90 border border-amber-400/25 p-2 flex items-center justify-center">
+              <!-- 第二優先樂器縮圖 -->
+            </div>
+            <div class="text-center sm:text-left flex-1">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                <span class="text-xs px-2.5 py-0.5 rounded-md bg-amber-400/15 text-amber-300 font-semibold">第二優先價值觀</span>
+                <span id="secondaryScoreText" class="text-xs text-slate-400">得分：2 / 3</span>
+              </div>
+              <h3 class="font-serif-tc text-lg sm:text-xl font-bold text-amber-100">
+                <span id="secondaryValueName">仁慈</span>（<span id="secondaryEnglishName" class="text-sm font-normal text-slate-400">Benevolence</span>）｜<span id="secondaryInstrumentName" class="text-amber-300">大提琴</span>
+              </h3>
+              <p id="secondaryReasonText" class="text-xs sm:text-sm text-slate-300 mt-1">
+                溫暖厚實的音色，像擁抱身邊的人
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.3 Schwartz 價值觀圓環圖 ＋ 四大傾向對立軸線 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- 左側（7欄）：Schwartz 10 價值觀圓環玫瑰圖 -->
+        <div class="lg:col-span-7 concert-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif-tc text-xl font-bold text-amber-200">Schwartz 價值觀圓環圖</h3>
+              <span class="text-xs text-slate-400">滿分 3 分／半徑越長越優先</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300/90 mb-4 leading-relaxed">
+              依理論順時針排列：相鄰的價值觀動機相近，相對的價值觀彼此拉扯。
+            </p>
+          </div>
+
+          <!-- 動態繪製圓環 SVG 容器 -->
+          <div class="w-full flex items-center justify-center my-2">
+            <svg id="circumplexChart" viewBox="0 0 460 460" class="w-full max-w-[420px] h-auto overflow-visible">
+              <!-- 由 JavaScript 精確繪製 10 扇形與標籤 -->
+            </svg>
+          </div>
+
+          <!-- 四大傾向圖例 -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-slate-700/60 text-xs">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm inline-block bg-emerald-400"></span>
+              <span class="text-slate-300">自我超越</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm inline-block bg-sky-400"></span>
+              <span class="text-slate-300">保守</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm inline-block bg-amber-400"></span>
+              <span class="text-slate-300">自我提升</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm inline-block bg-rose-400"></span>
+              <span class="text-slate-300">對變化開放</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側（5欄）：四大傾向對立軸線比例條 ＋ 10 項完整得分列表 -->
+        <div class="lg:col-span-5 space-y-6 flex flex-col justify-between">
+          <!-- 四大傾向對立軸線 -->
+          <div class="concert-card rounded-3xl p-5 sm:p-7">
+            <h3 class="font-serif-tc text-xl font-bold text-amber-200 mb-1">四大傾向對立軸線</h3>
+            <p class="text-xs text-slate-400 mb-5">註：「享樂」橫跨自我提升與對變化開放，同時計入兩者</p>
+
+            <div class="space-y-6">
+              <!-- 軸線一：自我超越 vs 自我提升 -->
+              <div class="bg-slate-900/70 rounded-2xl p-4 border border-slate-700/70 space-y-3">
+                <div class="text-xs font-semibold text-amber-300/90 tracking-wider">軸線一｜超越自我 vs 提升自我</div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1">
+                    <span class="text-emerald-300 font-medium">自我超越 <span class="text-slate-400 text-xs">(普遍性+仁慈)</span></span>
+                    <span id="pctSelfTranscendence" class="font-bold text-emerald-300">0%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="barSelfTranscendence" class="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1">
+                    <span class="text-amber-300 font-medium">自我提升 <span class="text-slate-400 text-xs">(權力+成就+享樂)</span></span>
+                    <span id="pctSelfEnhancement" class="font-bold text-amber-300">0%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="barSelfEnhancement" class="h-full bg-gradient-to-r from-amber-600 to-amber-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 軸線二：對變化開放 vs 保守 -->
+              <div class="bg-slate-900/70 rounded-2xl p-4 border border-slate-700/70 space-y-3">
+                <div class="text-xs font-semibold text-amber-300/90 tracking-wider">軸線二｜擁抱變化 vs 維持穩定</div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1">
+                    <span class="text-rose-300 font-medium">對變化開放 <span class="text-slate-400 text-xs">(享樂+刺激+自我導向)</span></span>
+                    <span id="pctOpenness" class="font-bold text-rose-300">0%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="barOpenness" class="h-full bg-gradient-to-r from-rose-600 to-rose-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1">
+                    <span class="text-sky-300 font-medium">保守 <span class="text-slate-400 text-xs">(傳統+順從+安全)</span></span>
+                    <span id="pctConservation" class="font-bold text-sky-300">0%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="barConservation" class="h-full bg-gradient-to-r from-sky-600 to-sky-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.4 實驗數據回報與操作按鈕區 -->
+          <div class="concert-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div>
+              <h4 class="font-serif-tc text-base font-bold text-amber-200 mb-1">課堂實驗回報與分享</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                點擊下方按鈕複製你的測驗摘要，方便貼給報告組進行全班統計！
+              </p>
+            </div>
+
+            <!-- 預覽可複製文字框 -->
+            <div id="copySummaryPreview" class="text-xs bg-slate-950/80 border border-slate-700 rounded-xl p-3 text-slate-300 font-mono select-all leading-relaxed">
+              <!-- 由 JS 填入摘要 -->
+            </div>
+
+            <!-- 複製回饋提示訊息（取代 alert） -->
+            <div id="copyToast" class="hidden text-xs text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 rounded-lg px-3 py-2 text-center">
+              ✓ 已複製測驗結果摘要到剪貼簿！
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button id="copyResultBtn" type="button"
+                class="btn-gold py-3 px-4 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>一鍵複製結果摘要</span>
+              </button>
+
+              <button id="restartQuizBtn" type="button"
+                class="py-3 px-4 rounded-xl text-sm font-medium text-amber-200 border border-amber-400/40 hover:bg-amber-400/10 transition flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>重新測驗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 免責聲明頁尾 -->
+      <footer class="text-center text-xs text-slate-400 py-4 px-4 border-t border-slate-800/80">
+        以上為趣味性回饋，不是心理診斷，也不代表固定不變的人格。｜生活與心理學 集中報告
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. Schwartz 10 種價值觀與專屬管弦樂器資料庫（嚴格依圓環順時針順序排列）
+     * ============================================================================
+     */
+    const VALUES_ORDER = [
+      'universalism',
+      'benevolence',
+      'tradition',
+      'conformity',
+      'security',
+      'power',
+      'achievement',
+      'hedonism',
+      'stimulation',
+      'selfDirection'
+    ];
+
+    const VALUES_DATA = {
+      universalism: {
+        id: 'universalism',
+        index: 1,
+        name: '普遍性',
+        english: 'Universalism',
+        tendency: '自我超越',
+        color: '#34d399', // emerald-400
+        instrument: '雙簧管',
+        reason: '為全團定音，帶著大家朝同一個理想前進',
+        encourage: '你在乎公平、多元與這個世界。你的信念，能讓別人找到方向。'
+      },
+      benevolence: {
+        id: 'benevolence',
+        index: 2,
+        name: '仁慈',
+        english: 'Benevolence',
+        tendency: '自我超越',
+        color: '#10b981', // emerald-500
+        instrument: '大提琴',
+        reason: '溫暖厚實的音色，像擁抱身邊的人',
+        encourage: '你把身邊的人放在心上，溫柔而可靠。這份力量值得被看見。'
+      },
+      tradition: {
+        id: 'tradition',
+        index: 3,
+        name: '傳統',
+        english: 'Tradition',
+        tendency: '保守',
+        color: '#38bdf8', // sky-400
+        instrument: '鋼琴',
+        reason: '歷久不衰的經典樂器，承載數百年的傳統',
+        encourage: '你尊重根源與傳統，沉穩而有深度。你的堅持自有重量。'
+      },
+      conformity: {
+        id: 'conformity',
+        index: 4,
+        name: '順從',
+        english: 'Conformity',
+        tendency: '保守',
+        color: '#0ea5e9', // sky-500
+        instrument: '中提琴',
+        reason: '內聲部，默默配合、融合每個聲部',
+        encourage: '你守分寸、懂配合，像內聲部默默讓整體更和諧。偶爾也讓自己的聲音出來吧。'
+      },
+      security: {
+        id: 'security',
+        index: 5,
+        name: '安全',
+        english: 'Security',
+        tendency: '保守',
+        color: '#60a5fa', // blue-400
+        instrument: '低音提琴',
+        reason: '默默撐起整個樂團的地基',
+        encourage: '你重視安穩與保障，是整個樂團的地基。你的付出很重要，也別忘了照顧自己。'
+      },
+      power: {
+        id: 'power',
+        index: 6,
+        name: '權力',
+        english: 'Power',
+        tendency: '自我提升',
+        color: '#f59e0b', // amber-500
+        instrument: '定音鼓',
+        reason: '低沉有力，一敲就是全場的重心',
+        encourage: '你想要影響力與資源，有分量也有氣勢。用你的力量帶大家往前。'
+      },
+      achievement: {
+        id: 'achievement',
+        index: 7,
+        name: '成就',
+        english: 'Achievement',
+        tendency: '自我提升',
+        color: '#fbbf24', // amber-400
+        instrument: '小提琴',
+        reason: '技巧閃耀，最容易站上聚光燈',
+        encourage: '你渴望把實力展現出來，天生適合站在聚光燈下。你的努力會被看見。'
+      },
+      hedonism: {
+        id: 'hedonism',
+        index: 8,
+        name: '享樂',
+        english: 'Hedonism',
+        tendency: '自我提升、對變化開放',
+        color: '#f472b6', // pink-400 (橫跨自我提升與對變化開放)
+        instrument: '豎琴',
+        reason: '流瀉的華麗與愉悅',
+        encourage: '你懂得享受生活、犒賞自己。快樂也是一種很重要的能力。'
+      },
+      stimulation: {
+        id: 'stimulation',
+        index: 9,
+        name: '刺激',
+        english: 'Stimulation',
+        tendency: '對變化開放',
+        color: '#fb7185', // rose-400
+        instrument: '小號',
+        reason: '明亮、愛當焦點、敢衝',
+        encourage: '你愛新鮮與刺激，敢衝敢試。記得偶爾也回頭聽聽自己的聲音。'
+      },
+      selfDirection: {
+        id: 'selfDirection',
+        index: 10,
+        name: '自我導向',
+        english: 'Self-Direction',
+        tendency: '對變化開放',
+        color: '#f43f5e', // rose-500
+        instrument: '長笛',
+        reason: '靈動自由，不被框住',
+        encourage: '你想自己做決定、自由探索。繼續走你的路，路上的風景就是你的答案。'
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. 10 種專屬管弦樂器精緻 SVG 插畫庫
+     * ============================================================================
+     */
+    const INSTRUMENT_SVGS = {
+      // 1. 雙簧管 (Oboe)
+      universalism: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <g transform="rotate(-35 60 60)">
+            <!-- 吹嘴與簧片 -->
+            <rect x="58" y="8" width="4" height="12" rx="1.5" fill="#f3e5ab" />
+            <rect x="57" y="20" width="6" height="4" rx="1" fill="#d4af37" />
+            <!-- 烏木管身 -->
+            <path d="M56.5 24 L63.5 24 L65 88 L55 88 Z" fill="#1e293b" stroke="#d4af37" stroke-width="1.5" />
+            <!-- 喇叭口 -->
+            <path d="M55 88 L65 88 L69 104 Q60 107 51 104 Z" fill="#1e293b" stroke="#d4af37" stroke-width="1.5" />
+            <ellipse cx="60" cy="104" rx="9" ry="2.2" fill="#d4af37" />
+            <!-- 銀色/金色按鍵系統 -->
+            <circle cx="60" cy="34" r="2.3" fill="#f3e5ab" />
+            <circle cx="60" cy="43" r="2.5" fill="#f3e5ab" />
+            <circle cx="60" cy="52" r="2.5" fill="#f3e5ab" />
+            <circle cx="60" cy="63" r="2.8" fill="#f3e5ab" />
+            <circle cx="60" cy="73" r="2.8" fill="#f3e5ab" />
+            <line x1="54" y1="32" x2="54" y2="78" stroke="#f3e5ab" stroke-width="1.2" />
+            <line x1="66" y1="36" x2="66" y2="82" stroke="#f3e5ab" stroke-width="1.2" />
+            <!-- 金色裝飾環 -->
+            <rect x="55.5" y="57" width="9" height="2.5" fill="#d4af37" />
+          </g>
+        </svg>`,
+
+      // 2. 大提琴 (Cello)
+      benevolence: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <!-- 尾柱 -->
+          <line x1="60" y1="98" x2="60" y2="114" stroke="#f3e5ab" stroke-width="2.2" stroke-linecap="round" />
+          <!-- 琴身 -->
+          <path d="M60 36 C46 36, 42 48, 46 57 C49 62, 48 66, 43 71 C36 78, 39 98, 60 98 C81 98, 84 78, 77 71 C72 66, 71 62, 74 57 C78 48, 74 36, 60 36 Z"
+                fill="url(#celloGrad)" stroke="#f3e5ab" stroke-width="1.5" />
+          <!-- 琴頸與琴頭 -->
+          <rect x="57.5" y="12" width="5" height="26" fill="#451a03" stroke="#d4af37" stroke-width="1" />
+          <circle cx="60" cy="10" r="3.5" fill="#d4af37" />
+          <!-- 弦軸 -->
+          <line x1="53" y1="14" x2="67" y2="14" stroke="#f3e5ab" stroke-width="1.5" />
+          <line x1="53" y1="19" x2="67" y2="19" stroke="#f3e5ab" stroke-width="1.5" />
+          <!-- F 孔 -->
+          <path d="M49 64 Q46 70 49 76" stroke="#290f02" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M71 64 Q74 70 71 76" stroke="#290f02" stroke-width="1.8" stroke-linecap="round" />
+          <!-- 琴橋與拉弦板 -->
+          <rect x="55" y="70" width="10" height="2.2" fill="#f3e5ab" />
+          <path d="M57 82 L63 82 L61.5 96 L58.5 96 Z" fill="#1e1b18" />
+          <!-- 四條琴弦 -->
+          <line x1="58.5" y1="14" x2="58.5" y2="82" stroke="#fef3c7" stroke-width="0.7" />
+          <line x1="59.5" y1="14" x2="59.5" y2="82" stroke="#fef3c7" stroke-width="0.7" />
+          <line x1="60.5" y1="14" x2="60.5" y2="82" stroke="#fef3c7" stroke-width="0.7" />
+          <line x1="61.5" y1="14" x2="61.5" y2="82" stroke="#fef3c7" stroke-width="0.7" />
+          <defs>
+            <linearGradient id="celloGrad" x1="38" y1="36" x2="82" y2="98">
+              <stop offset="0%" stop-color="#b45309" />
+              <stop offset="50%" stop-color="#92400e" />
+              <stop offset="100%" stop-color="#451a03" />
+            </linearGradient>
+          </defs>
+        </svg>`,
+
+      // 3. 鋼琴 (Grand Piano)
+      tradition: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <!-- 琴腳 -->
+          <rect x="26" y="78" width="4" height="24" fill="#d4af37" />
+          <rect x="88" y="78" width="4" height="24" fill="#d4af37" />
+          <rect x="64" y="78" width="3.5" height="20" fill="#927018" />
+          <!-- 掀開的三角琴蓋 -->
+          <path d="M22 62 L58 22 C76 22, 96 34, 96 54 L96 62 Z" fill="#1e293b" stroke="#d4af37" stroke-width="1.6" />
+          <!-- 琴蓋支撐桿 -->
+          <line x1="78" y1="34" x2="72" y2="62" stroke="#f3e5ab" stroke-width="1.8" />
+          <!-- 琴身底座 -->
+          <rect x="20" y="62" width="78" height="16" rx="3" fill="#0f172a" stroke="#d4af37" stroke-width="1.5" />
+          <!-- 黑白琴鍵 -->
+          <rect x="23" y="66" width="52" height="7" rx="1" fill="#faf6ed" />
+          <g fill="#0f172a">
+            <rect x="27" y="66" width="2.5" height="4" />
+            <rect x="32" y="66" width="2.5" height="4" />
+            <rect x="40" y="66" width="2.5" height="4" />
+            <rect x="45" y="66" width="2.5" height="4" />
+            <rect x="50" y="66" width="2.5" height="4" />
+            <rect x="58" y="66" width="2.5" height="4" />
+            <rect x="63" y="66" width="2.5" height="4" />
+          </g>
+          <!-- 譜架 -->
+          <rect x="36" y="53" width="24" height="9" rx="1" fill="#334155" stroke="#f3e5ab" stroke-width="1" />
+        </svg>`,
+
+      // 4. 中提琴 (Viola)
+      conformity: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <g transform="rotate(28 60 60)">
+            <!-- 琴身（比小提琴略寬厚溫潤） -->
+            <path d="M60 34 C48 34, 44 45, 48 53 C51 58, 50 61, 46 66 C40 73, 43 92, 60 92 C77 92, 80 73, 74 66 C70 61, 69 58, 72 53 C76 45, 72 34, 60 34 Z"
+                  fill="url(#violaGrad)" stroke="#f3e5ab" stroke-width="1.5" />
+            <!-- 琴頸與琴頭 -->
+            <rect x="57.5" y="13" width="5" height="23" fill="#451a03" stroke="#d4af37" stroke-width="1" />
+            <circle cx="60" cy="11" r="3.2" fill="#d4af37" />
+            <line x1="54" y1="15" x2="66" y2="15" stroke="#f3e5ab" stroke-width="1.4" />
+            <!-- F 孔 -->
+            <path d="M51 60 Q48 65 51 70" stroke="#290f02" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M69 60 Q72 65 69 70" stroke="#290f02" stroke-width="1.6" stroke-linecap="round" />
+            <!-- 腮托與弦 -->
+            <ellipse cx="52" cy="85" rx="6" ry="3.5" fill="#1e1b18" stroke="#d4af37" stroke-width="0.8" />
+            <line x1="59" y1="15" x2="59" y2="82" stroke="#fef3c7" stroke-width="0.8" />
+            <line x1="61" y1="15" x2="61" y2="82" stroke="#fef3c7" stroke-width="0.8" />
+          </g>
+          <!-- 琴弓 -->
+          <line x1="25" y1="95" x2="95" y2="25" stroke="#f3e5ab" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="27" y1="97" x2="97" y2="27" stroke="#94a3b8" stroke-width="0.8" />
+          <defs>
+            <linearGradient id="violaGrad" x1="40" y1="34" x2="80" y2="92">
+              <stop offset="0%" stop-color="#d97706" />
+              <stop offset="100%" stop-color="#78350f" />
+            </linearGradient>
+          </defs>
+        </svg>`,
+
+      // 5. 低音提琴 (Double Bass)
+      security: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <!-- 穩固尾柱與底座 -->
+          <line x1="60" y1="100" x2="60" y2="115" stroke="#f3e5ab" stroke-width="2.6" stroke-linecap="round" />
+          <ellipse cx="60" cy="115" rx="10" ry="2.2" fill="rgba(212,175,55,0.45)" />
+          <!-- 斜肩厚實琴身 -->
+          <path d="M60 32 C47 33, 40 45, 44 55 C47 61, 46 65, 40 71 C32 80, 36 100, 60 100 C84 100, 88 80, 80 71 C74 65, 73 61, 76 55 C80 45, 73 33, 60 32 Z"
+                fill="url(#bassGrad)" stroke="#f3e5ab" stroke-width="1.6" />
+          <!-- 高聳琴頸 -->
+          <rect x="57" y="8" width="6" height="26" fill="#290f02" stroke="#d4af37" stroke-width="1" />
+          <circle cx="60" cy="7" r="4" fill="#d4af37" />
+          <!-- 機械弦鈕 -->
+          <circle cx="54" cy="12" r="2" fill="#f3e5ab" />
+          <circle cx="66" cy="12" r="2" fill="#f3e5ab" />
+          <circle cx="54" cy="18" r="2" fill="#f3e5ab" />
+          <circle cx="66" cy="18" r="2" fill="#f3e5ab" />
+          <!-- F 孔與厚弦 -->
+          <path d="M47 64 Q44 71 47 78" stroke="#1c0a00" stroke-width="2" stroke-linecap="round" />
+          <path d="M73 64 Q76 71 73 78" stroke="#1c0a00" stroke-width="2" stroke-linecap="round" />
+          <rect x="54" y="71" width="12" height="2.6" fill="#f3e5ab" />
+          <line x1="58" y1="10" x2="58" y2="88" stroke="#fef3c7" stroke-width="1" />
+          <line x1="60" y1="10" x2="60" y2="88" stroke="#fef3c7" stroke-width="1" />
+          <line x1="62" y1="10" x2="62" y2="88" stroke="#fef3c7" stroke-width="1" />
+          <defs>
+            <linearGradient id="bassGrad" x1="35" y1="32" x2="85" y2="100">
+              <stop offset="0%" stop-color="#78350f" />
+              <stop offset="55%" stop-color="#451a03" />
+              <stop offset="100%" stop-color="#270e02" />
+            </linearGradient>
+          </defs>
+        </svg>`,
+
+      // 6. 定音鼓 (Timpani)
+      power: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <!-- 鼓棒交叉 -->
+          <line x1="32" y1="22" x2="56" y2="44" stroke="#f3e5ab" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="56" cy="44" r="3.8" fill="#faf6ed" />
+          <line x1="88" y1="22" x2="64" y2="44" stroke="#f3e5ab" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="64" cy="44" r="3.8" fill="#faf6ed" />
+          <!-- 銅製半球鼓身 -->
+          <path d="M26 52 C26 82, 42 94, 60 94 C78 94, 94 82, 94 52 Z"
+                fill="url(#timpaniCopper)" stroke="#f3e5ab" stroke-width="1.6" />
+          <!-- 鼓面 -->
+          <ellipse cx="60" cy="52" rx="34" ry="8" fill="#faf6ed" stroke="#d4af37" stroke-width="2" />
+          <!-- 調音螺絲與支架 -->
+          <line x1="32" y1="54" x2="32" y2="74" stroke="#f3e5ab" stroke-width="1.6" />
+          <line x1="46" y1="59" x2="46" y2="82" stroke="#f3e5ab" stroke-width="1.6" />
+          <line x1="74" y1="59" x2="74" y2="82" stroke="#f3e5ab" stroke-width="1.6" />
+          <line x1="88" y1="54" x2="88" y2="74" stroke="#f3e5ab" stroke-width="1.6" />
+          <!-- 底部踏板與腳架 -->
+          <line x1="44" y1="88" x2="36" y2="106" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="76" y1="88" x2="84" y2="106" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="60" y1="94" x2="60" y2="108" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="52" y="102" width="16" height="4" rx="1.5" fill="#d4af37" />
+          <defs>
+            <linearGradient id="timpaniCopper" x1="26" y1="52" x2="94" y2="94">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="50%" stop-color="#b45309" />
+              <stop offset="100%" stop-color="#78350f" />
+            </linearGradient>
+          </defs>
+        </svg>`,
+
+      // 7. 小提琴 (Violin)
+      achievement: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <g transform="rotate(-32 60 60)">
+            <!-- 閃耀琴身 -->
+            <path d="M60 36 C49 36, 46 46, 50 53 C52 57, 51 60, 47 65 C42 71, 45 89, 60 89 C75 89, 78 71, 73 65 C69 60, 68 57, 70 53 C74 46, 71 36, 60 36 Z"
+                  fill="url(#violinGrad)" stroke="#fef08a" stroke-width="1.5" />
+            <!-- 琴頸與琴頭 -->
+            <rect x="58" y="14" width="4" height="23" fill="#451a03" stroke="#f3e5ab" stroke-width="0.9" />
+            <circle cx="60" cy="12" r="3" fill="#f3e5ab" />
+            <line x1="54" y1="16" x2="66" y2="16" stroke="#f3e5ab" stroke-width="1.3" />
+            <!-- F 孔與琴橋 -->
+            <path d="M52 59 Q49 64 52 69" stroke="#451a03" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M68 59 Q71 64 68 69" stroke="#451a03" stroke-width="1.4" stroke-linecap="round" />
+            <rect x="56" y="64" width="8" height="1.8" fill="#fef9c3" />
+            <ellipse cx="53" cy="83" rx="5.5" ry="3" fill="#1e1b18" />
+            <!-- 琴弦 -->
+            <line x1="59.2" y1="15" x2="59.2" y2="80" stroke="#ffffff" stroke-width="0.7" />
+            <line x1="60.8" y1="15" x2="60.8" y2="80" stroke="#ffffff" stroke-width="0.7" />
+          </g>
+          <!-- 聚光星芒 -->
+          <path d="M90 22 L92 28 L98 30 L92 32 L90 38 L88 32 L82 30 L88 28 Z" fill="#fef08a" />
+          <defs>
+            <linearGradient id="violinGrad" x1="42" y1="36" x2="78" y2="89">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="55%" stop-color="#d97706" />
+              <stop offset="100%" stop-color="#92400e" />
+            </linearGradient>
+          </defs>
+        </svg>`,
+
+      // 8. 豎琴 (Harp)
+      hedonism: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <!-- 華麗金色琴柱 -->
+          <rect x="34" y="18" width="5" height="84" rx="2.5" fill="url(#harpGold)" />
+          <circle cx="36.5" cy="16" r="4.5" fill="#f3e5ab" />
+          <!-- 諧波曲線琴頸 -->
+          <path d="M36 20 C54 16, 68 32, 86 30" stroke="url(#harpGold)" stroke-width="5" stroke-linecap="round" />
+          <!-- 斜向共鳴箱 -->
+          <path d="M36 100 L86 30 L92 34 L45 102 Z" fill="#92400e" stroke="#f3e5ab" stroke-width="1.4" />
+          <!-- 底座 -->
+          <rect x="28" y="99" width="24" height="6" rx="2" fill="#d4af37" />
+          <!-- 流瀉的琴弦 -->
+          <g stroke="#fef3c7" stroke-width="0.9" stroke-opacity="0.9">
+            <line x1="43" y1="20" x2="43" y2="92" />
+            <line x1="49" y1="21" x2="49" y2="84" />
+            <line x1="55" y1="23" x2="55" y2="76" />
+            <line x1="61" y1="25" x2="61" y2="68" />
+            <line x1="67" y1="27" x2="67" y2="60" />
+            <line x1="73" y1="29" x2="73" y2="51" />
+            <line x1="79" y1="30" x2="79" y2="42" />
+          </g>
+          <defs>
+            <linearGradient id="harpGold" x1="34" y1="16" x2="86" y2="100">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#a16207" />
+            </linearGradient>
+          </defs>
+        </svg>`,
+
+      // 9. 小號 (Trumpet)
+      stimulation: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <g transform="rotate(-24 60 60)">
+            <!-- 吹嘴 -->
+            <path d="M14 57 L20 59 L20 63 L14 65 Z" fill="#fef08a" />
+            <!-- 主管身迴圈 -->
+            <rect x="20" y="59.5" width="58" height="3" fill="#eab308" />
+            <path d="M36 61 L36 70 Q36 74 42 74 L68 74 Q74 74 74 70 L74 61" stroke="#d4af37" stroke-width="3" fill="none" />
+            <!-- 喇叭口 -->
+            <path d="M76 59.5 C86 59.5, 94 53, 102 46 L102 76 C94 69, 86 62.5, 76 62.5 Z"
+                  fill="url(#trumpetGold)" stroke="#fef9c3" stroke-width="1.2" />
+            <!-- 三個活塞按鍵 -->
+            <rect x="46" y="49" width="3.5" height="23" rx="1.5" fill="#f3e5ab" stroke="#92400e" stroke-width="0.8" />
+            <rect x="52" y="49" width="3.5" height="23" rx="1.5" fill="#f3e5ab" stroke="#92400e" stroke-width="0.8" />
+            <rect x="58" y="49" width="3.5" height="23" rx="1.5" fill="#f3e5ab" stroke="#92400e" stroke-width="0.8" />
+            <circle cx="47.7" cy="47.5" r="2" fill="#fef08a" />
+            <circle cx="53.7" cy="47.5" r="2" fill="#fef08a" />
+            <circle cx="59.7" cy="47.5" r="2" fill="#fef08a" />
+          </g>
+          <defs>
+            <linearGradient id="trumpetGold" x1="76" y1="46" x2="102" y2="76">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="50%" stop-color="#fde047" />
+              <stop offset="100%" stop-color="#ca8a04" />
+            </linearGradient>
+          </defs>
+        </svg>`,
+
+      // 10. 長笛 (Flute)
+      selfDirection: `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+          <g transform="rotate(-38 60 60)">
+            <!-- 銀白長笛管身 -->
+            <rect x="12" y="57.5" width="96" height="5" rx="2.5" fill="url(#fluteSilver)" stroke="#f8fafc" stroke-width="0.8" />
+            <!-- 吹孔板 -->
+            <rect x="24" y="55.5" width="8" height="2.5" rx="1" fill="#e2e8f0" />
+            <ellipse cx="28" cy="56.8" rx="2.2" ry="1" fill="#0f172a" />
+            <!-- 接頭環 -->
+            <rect x="38" y="57" width="3" height="6" fill="#d4af37" />
+            <rect x="86" y="57" width="3" height="6" fill="#d4af37" />
+            <!-- 靈動銀色音鍵 -->
+            <g fill="#ffffff" stroke="#94a3b8" stroke-width="0.7">
+              <circle cx="46" cy="60" r="2.2" />
+              <circle cx="52" cy="60" r="2.2" />
+              <circle cx="58" cy="60" r="2.2" />
+              <circle cx="66" cy="60" r="2.2" />
+              <circle cx="72" cy="60" r="2.2" />
+              <circle cx="78" cy="60" r="2.2" />
+              <circle cx="93" cy="60" r="2" />
+            </g>
+            <!-- 連動細桿 -->
+            <line x1="44" y1="55.5" x2="82" y2="55.5" stroke="#cbd5e1" stroke-width="1" />
+          </g>
+          <!-- 飄逸音符氣流 -->
+          <path d="M84 26 Q92 20 98 26" stroke="#f3e5ab" stroke-width="1.4" stroke-linecap="round" fill="none" />
+          <defs>
+            <linearGradient id="fluteSilver" x1="12" y1="57" x2="108" y2="63">
+              <stop offset="0%" stop-color="#cbd5e1" />
+              <stop offset="50%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#94a3b8" />
+            </linearGradient>
+          </defs>
+        </svg>`
+    };
+
+    /**
+     * ============================================================================
+     * 3. 15 題完整題庫（每種價值觀各出現 3 次，對應理論圓環距離 5 與距離 3 配對）
+     * ============================================================================
+     */
+    const RAW_QUESTIONS = [
+      {
+        id: 1,
+        optionA: { value: 'universalism', text: '世界上的人都能被公平對待' },
+        optionB: { value: 'power', text: '擁有影響力，能帶領別人' }
+      },
+      {
+        id: 2,
+        optionA: { value: 'benevolence', text: '身邊的人都過得好' },
+        optionB: { value: 'achievement', text: '展現實力、拿到成就' }
+      },
+      {
+        id: 3,
+        optionA: { value: 'tradition', text: '尊重家族與文化的習俗' },
+        optionB: { value: 'hedonism', text: '享受當下、好好犒賞自己' }
+      },
+      {
+        id: 4,
+        optionA: { value: 'conformity', text: '遵守規則，不給別人添麻煩' },
+        optionB: { value: 'stimulation', text: '生活充滿新鮮與刺激' }
+      },
+      {
+        id: 5,
+        optionA: { value: 'security', text: '生活安全穩定、有保障' },
+        optionB: { value: 'selfDirection', text: '自己決定要做什麼' }
+      },
+      {
+        id: 6,
+        optionA: { value: 'universalism', text: '保護環境與大自然' },
+        optionB: { value: 'conformity', text: '待人有禮貌、守分寸' }
+      },
+      {
+        id: 7,
+        optionA: { value: 'benevolence', text: '對朋友誠實可靠、願意幫忙' },
+        optionB: { value: 'security', text: '家人與環境都平安' }
+      },
+      {
+        id: 8,
+        optionA: { value: 'tradition', text: '守住信仰或傳統的價值' },
+        optionB: { value: 'power', text: '擁有財富與資源' }
+      },
+      {
+        id: 9,
+        optionA: { value: 'conformity', text: '做事符合別人的期待' },
+        optionB: { value: 'achievement', text: '被認可是有能力的人' }
+      },
+      {
+        id: 10,
+        optionA: { value: 'security', text: '事情在自己的掌控之中' },
+        optionB: { value: 'hedonism', text: '過得舒服又快樂' }
+      },
+      {
+        id: 11,
+        optionA: { value: 'power', text: '讓別人尊重我的地位' },
+        optionB: { value: 'stimulation', text: '嘗試沒做過的冒險' }
+      },
+      {
+        id: 12,
+        optionA: { value: 'achievement', text: '在比較中表現出色' },
+        optionB: { value: 'selfDirection', text: '發揮好奇心去探索' }
+      },
+      {
+        id: 13,
+        optionA: { value: 'hedonism', text: '享受美食與美好的事物' },
+        optionB: { value: 'universalism', text: '理解並包容和我不同的人' }
+      },
+      {
+        id: 14,
+        optionA: { value: 'stimulation', text: '讓日子有驚喜與變化' },
+        optionB: { value: 'benevolence', text: '別人需要時陪在他身邊' }
+      },
+      {
+        id: 15,
+        optionA: { value: 'selfDirection', text: '有創意地走自己的路' },
+        optionB: { value: 'tradition', text: '知足，不過度要求' }
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 4. 輕柔 Web Audio 樂音回饋引擎（純程式合成，無需外部音效連結）
+     * ============================================================================
+     */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playGentleChime(type = 'select') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        if (type === 'select') {
+          // 單音輕柔豎琴撥弦感
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12); // E5
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'complete') {
+          // 完成測驗和弦琶音 (C5 - E5 - G5 - B5)
+          const notes = [523.25, 659.25, 783.99, 987.77];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            const startTime = now + idx * 0.09;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(0.07, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.7);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + 0.72);
+          });
+        }
+      } catch (e) {
+        // 忽略不支援 Web Audio 的環境
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. 遊戲狀態管理與洗牌演算法
+     * ============================================================================
+     */
+    let shuffledQuestions = [];
+    let currentIdx = 0;
+    let userAnswers = []; // 儲存每題使用者選擇的 value key (長度 15)
+    let isTransitioning = false;
+
+    // Fisher-Yates 洗牌函數
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // 初始化並洗牌題目與每題的左右選項順序
+    function initQuizData() {
+      const randomizedOrder = shuffleArray(RAW_QUESTIONS);
+      shuffledQuestions = randomizedOrder.map(q => {
+        const swap = Math.random() < 0.5;
+        return {
+          id: q.id,
+          choices: swap ? [q.optionB, q.optionA] : [q.optionA, q.optionB]
+        };
+      });
+      currentIdx = 0;
+      userAnswers = new Array(shuffledQuestions.length).fill(null);
+      isTransitioning = false;
+    }
+
+    /**
+     * ============================================================================
+     * 6. 畫面切換與渲染邏輯
+     * ============================================================================
+     */
+    const introScreen = document.getElementById('introScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+
+    function showSection(sectionToShow) {
+      [introScreen, quizScreen, resultScreen].forEach(sec => sec.classList.add('hidden'));
+      sectionToShow.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 渲染當前題目
+    function renderCurrentQuestion() {
+      const total = shuffledQuestions.length;
+      const qData = shuffledQuestions[currentIdx];
+      const currentAnswer = userAnswers[currentIdx];
+
+      // 更新題數與進度條
+      document.getElementById('currentQuestionNum').textContent = currentIdx + 1;
+      const pct = Math.round(((currentIdx) / total) * 100);
+      document.getElementById('progressPercentText').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+      // 上一題按鈕狀態
+      document.getElementById('prevQuestionBtn').disabled = currentIdx === 0;
+
+      // 生成兩張選項卡片
+      const container = document.getElementById('optionsContainer');
+      const labels = ['A', 'B'];
+
+      container.innerHTML = qData.choices.map((choice, idx) => {
+        const isSelected = currentAnswer === choice.value;
+        return `
+          <button type="button"
+            data-value="${choice.value}"
+            class="choice-card ${isSelected ? 'selected' : ''} rounded-2xl p-6 sm:p-8 text-left flex flex-col justify-between min-h-[145px] sm:min-h-[180px] cursor-pointer group animate-fade-up"
+            style="animation-delay: ${idx * 0.08}s">
+            <div class="flex items-center justify-between w-full mb-4">
+              <span class="w-8 h-8 rounded-full border border-amber-400/50 bg-amber-400/10 text-amber-300 font-serif-tc font-bold text-sm flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-950 transition">
+                ${labels[idx]}
+              </span>
+              <span class="text-xs text-amber-300/60 opacity-0 group-hover:opacity-100 transition">
+                選擇此項 →
+              </span>
+            </div>
+            <p class="font-serif-tc text-lg sm:text-xl font-bold text-amber-50 leading-snug group-hover:text-amber-200 transition">
+              ${choice.text}
+            </p>
+          </button>
+        `;
+      }).join('');
+
+      // 綁定選項點擊事件
+      container.querySelectorAll('.choice-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isTransitioning) return;
+          isTransitioning = true;
+
+          const chosenValue = btn.getAttribute('data-value');
+          userAnswers[currentIdx] = chosenValue;
+
+          // 視覺選中回饋
+          container.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
+          btn.classList.add('selected');
+          playGentleChime('select');
+
+          setTimeout(() => {
+            if (currentIdx < total - 1) {
+              currentIdx++;
+              renderCurrentQuestion();
+              isTransitioning = false;
+            } else {
+              // 完成所有 15 題，進入結果頁
+              playGentleChime('complete');
+              calculateAndRenderResults();
+              showSection(resultScreen);
+              isTransitioning = false;
+            }
+          }, 260);
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 7. 計分邏輯與 Schwartz 價值觀圓環圖繪製
+     * ============================================================================
+     */
+    function calculateAndRenderResults() {
+      // 1. 初始化 10 項分數為 0
+      const scores = {};
+      VALUES_ORDER.forEach(key => { scores[key] = 0; });
+
+      // 累計得分（每題 1 分，每項滿分 3 分）
+      userAnswers.forEach(valKey => {
+        if (valKey && scores.hasOwnProperty(valKey)) {
+          scores[valKey] += 1;
+        }
+      });
+
+      // 2. 排序找出主要價值觀（第 1 名）與第二優先（第 2 名）
+      // 為同分項目賦予一次性隨機權重，確保本次結果穩定
+      const tieBreakers = {};
+      VALUES_ORDER.forEach(key => { tieBreakers[key] = Math.random(); });
+
+      const sortedValues = [...VALUES_ORDER].sort((a, b) => {
+        if (scores[b] !== scores[a]) {
+          return scores[b] - scores[a];
+        }
+        return tieBreakers[b] - tieBreakers[a];
+      });
+
+      const primaryKey = sortedValues[0];
+      const secondaryKey = sortedValues[1];
+      const primaryInfo = VALUES_DATA[primaryKey];
+      const secondaryInfo = VALUES_DATA[secondaryKey];
+
+      // 3. 計算四大傾向百分比（嚴格依規則）
+      // 自我超越：普遍性 + 仁慈（滿分 6）
+      const selfTranscendenceScore = scores.universalism + scores.benevolence;
+      const pctSelfTranscendence = Math.round((selfTranscendenceScore / 6) * 100);
+
+      // 自我提升：權力 + 成就 + 享樂（滿分 9）
+      const selfEnhancementScore = scores.power + scores.achievement + scores.hedonism;
+      const pctSelfEnhancement = Math.round((selfEnhancementScore / 9) * 100);
+
+      // 對變化開放：享樂 + 刺激 + 自我導向（滿分 9）
+      const opennessScore = scores.hedonism + scores.stimulation + scores.selfDirection;
+      const pctOpenness = Math.round((opennessScore / 9) * 100);
+
+      // 保守：傳統 + 順從 + 安全（滿分 9）
+      const conservationScore = scores.tradition + scores.conformity + scores.security;
+      const pctConservation = Math.round((conservationScore / 9) * 100);
+
+      // 4. 更新主要價值觀 & 專屬樂器卡片
+      document.getElementById('primaryInstrumentSvg').innerHTML = INSTRUMENT_SVGS[primaryKey];
+      document.getElementById('primaryScoreBadge').textContent = `得分：${scores[primaryKey]} / 3 分`;
+      document.getElementById('primaryTendencyTag').textContent = `所屬傾向：${primaryInfo.tendency}`;
+      document.getElementById('primaryValueName').textContent = primaryInfo.name;
+      document.getElementById('primaryInstrumentName').textContent = primaryInfo.instrument;
+      document.getElementById('primaryEnglishName').textContent = primaryInfo.english;
+      document.getElementById('primaryReasonText').textContent = primaryInfo.reason;
+      document.getElementById('primaryEncourageText').textContent = `「${primaryInfo.encourage}」`;
+
+      // 5. 更新第二優先價值觀
+      document.getElementById('secondaryInstrumentSvg').innerHTML = INSTRUMENT_SVGS[secondaryKey];
+      document.getElementById('secondaryScoreText').textContent = `得分：${scores[secondaryKey]} / 3 分`;
+      document.getElementById('secondaryValueName').textContent = secondaryInfo.name;
+      document.getElementById('secondaryEnglishName').textContent = secondaryInfo.english;
+      document.getElementById('secondaryInstrumentName').textContent = secondaryInfo.instrument;
+      document.getElementById('secondaryReasonText').textContent = secondaryInfo.reason;
+
+      // 6. 更新四大傾向對立軸線比例條
+      document.getElementById('pctSelfTranscendence').textContent = `${pctSelfTranscendence}%`;
+      document.getElementById('pctSelfEnhancement').textContent = `${pctSelfEnhancement}%`;
+      document.getElementById('pctOpenness').textContent = `${pctOpenness}%`;
+      document.getElementById('pctConservation').textContent = `${pctConservation}%`;
+
+      setTimeout(() => {
+        document.getElementById('barSelfTranscendence').style.width = `${pctSelfTranscendence}%`;
+        document.getElementById('barSelfEnhancement').style.width = `${pctSelfEnhancement}%`;
+        document.getElementById('barOpenness').style.width = `${pctOpenness}%`;
+        document.getElementById('barConservation').style.width = `${pctConservation}%`;
+      }, 100);
+
+      // 7. 繪製 Schwartz 價值觀圓環玫瑰圖
+      renderCircumplexChart(scores, primaryKey);
+
+      // 8. 生成實驗回報摘要文字
+      const summaryText = `【十種價值觀測驗結果】主要價值觀：${primaryInfo.name}（${primaryInfo.instrument}）｜第二優先：${secondaryInfo.name}（${secondaryInfo.instrument}）｜自我超越 ${pctSelfTranscendence}% / 自我提升 ${pctSelfEnhancement}% / 對變化開放 ${pctOpenness}% / 保守 ${pctConservation}%`;
+      document.getElementById('copySummaryPreview').textContent = summaryText;
+    }
+
+    /**
+     * 繪製 Schwartz 10 價值觀圓環圖（動態 SVG 南丁格爾玫瑰圖）
+     * 嚴格依順時針順序排列 10 個扇形，半徑依 0~3 分向外延伸
+     */
+    function renderCircumplexChart(scores, primaryKey) {
+      const svg = document.getElementById('circumplexChart');
+      const cx = 230;
+      const cy = 230;
+      const innerRadius = 24;   // 中心圓半徑
+      const stepRadius = 38;    // 每 1 分增加的半徑 (0分=36, 1分=74, 2分=112, 3分=150)
+      const zeroRadius = 38;    // 0 分保留基礎最小半徑以便辨識
+      const maxOuterRadius = zeroRadius + 3 * stepRadius; // 152
+      const labelRadius = maxOuterRadius + 36; // 外圍文字標示半徑
+
+      let svgContent = '';
+
+      // 繪製同心圓刻度參考線 (0, 1, 2, 3 分刻度)
+      const ringRadii = [zeroRadius, zeroRadius + stepRadius, zeroRadius + 2 * stepRadius, maxOuterRadius];
+      ringRadii.forEach((r, idx) => {
+        svgContent += `
+          <circle cx="${cx}" cy="${cy}" r="${r}"
+            fill="none"
+            stroke="rgba(212, 175, 55, ${idx === 3 ? '0.35' : '0.16'})"
+            stroke-width="${idx === 3 ? '1.2' : '1'}"
+            stroke-dasharray="${idx === 3 ? 'none' : '3 3'}" />
+        `;
+      });
+
+      // 10 個扇形角度計算（從正上方 -90 度開始，順時針每格 36 度）
+      const sliceAngle = 36; // 360 / 10
+      const startOffset = -90 - sliceAngle / 2; // 讓第 1 項「普遍性」正對正上方 12 點鐘方向
+
+      VALUES_ORDER.forEach((key, i) => {
+        const info = VALUES_DATA[key];
+        const score = scores[key];
+        const rOuter = zeroRadius + score * stepRadius;
+
+        const deg1 = startOffset + i * sliceAngle + 1.2; // 留微幅間隙更精緻
+        const deg2 = startOffset + (i + 1) * sliceAngle - 1.2;
+        const rad1 = (deg1 * Math.PI) / 180;
+        const rad2 = (deg2 * Math.PI) / 180;
+
+        // 扇形四個頂點座標
+        const x1In = cx + innerRadius * Math.cos(rad1);
+        const y1In = cy + innerRadius * Math.sin(rad1);
+        const x1Out = cx + rOuter * Math.cos(rad1);
+        const y1Out = cy + rOuter * Math.sin(rad1);
+        const x2Out = cx + rOuter * Math.cos(rad2);
+        const y2Out = cy + rOuter * Math.sin(rad2);
+        const x2In = cx + innerRadius * Math.cos(rad2);
+        const y2In = cy + innerRadius * Math.sin(rad2);
+
+        const isPrimary = key === primaryKey;
+        const fillOpacity = score === 0 ? 0.22 : (0.45 + score * 0.16);
+        const strokeColor = isPrimary ? '#fef08a' : info.color;
+        const strokeWidth = isPrimary ? 2.4 : 1.2;
+
+        // 扇形路徑
+        const pathData = `
+          M ${x1In.toFixed(2)} ${y1In.toFixed(2)}
+          L ${x1Out.toFixed(2)} ${y1Out.toFixed(2)}
+          A ${rOuter} ${rOuter} 0 0 1 ${x2Out.toFixed(2)} ${y2Out.toFixed(2)}
+          L ${x2In.toFixed(2)} ${y2In.toFixed(2)}
+          A ${innerRadius} ${innerRadius} 0 0 0 ${x1In.toFixed(2)} ${y1In.toFixed(2)}
+          Z
+        `;
+
+        svgContent += `
+          <path d="${pathData}"
+            fill="${info.color}"
+            fill-opacity="${fillOpacity.toFixed(2)}"
+            stroke="${strokeColor}"
+            stroke-width="${strokeWidth}" />
+        `;
+
+        // 扇形中心角度（放置標籤與分數）
+        const midDeg = startOffset + (i + 0.5) * sliceAngle;
+        const midRad = (midDeg * Math.PI) / 180;
+
+        // 外圈標籤位置
+        const lx = cx + labelRadius * Math.cos(midRad);
+        const ly = cy + labelRadius * Math.sin(midRad);
+
+        // 根據左右位置微調對齊
+        let textAnchor = 'middle';
+        if (Math.cos(midRad) > 0.28) textAnchor = 'start';
+        else if (Math.cos(midRad) < -0.28) textAnchor = 'end';
+
+        svgContent += `
+          <g>
+            <text x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}"
+              text-anchor="${textAnchor}"
+              fill="${isPrimary ? '#fef08a' : '#f8fafc'}"
+              font-size="12.5"
+              font-weight="${isPrimary ? '700' : '600'}"
+              font-family="'Noto Sans TC', sans-serif">
+              ${info.name}
+            </text>
+            <text x="${lx.toFixed(1)}" y="${(ly + 11).toFixed(1)}"
+              text-anchor="${textAnchor}"
+              fill="${info.color}"
+              font-size="11"
+              font-weight="700"
+              font-family="monospace">
+              ${score}/3 (${info.instrument})
+            </text>
+          </g>
+        `;
+      });
+
+      // 中心裝飾圓點
+      svgContent += `
+        <circle cx="${cx}" cy="${cy}" r="${innerRadius - 3}" fill="#0f172a" stroke="#d4af37" stroke-width="1.5" />
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#f3e5ab" font-size="10" font-weight="700">CORE</text>
+      `;
+
+      svg.innerHTML = svgContent;
+    }
+
+    /**
+     * ============================================================================
+     * 8. 事件監聽器綁定
+     * ============================================================================
+     */
+    // 開始測驗
+    document.getElementById('startQuizBtn').addEventListener('click', () => {
+      initQuizData();
+      playGentleChime('select');
+      renderCurrentQuestion();
+      showSection(quizScreen);
+    });
+
+    // 上一題按鈕
+    document.getElementById('prevQuestionBtn').addEventListener('click', () => {
+      if (currentIdx > 0 && !isTransitioning) {
+        currentIdx--;
+        renderCurrentQuestion();
+      }
+    });
+
+    // 重新測驗
+    document.getElementById('restartQuizBtn').addEventListener('click', () => {
+      document.getElementById('copyToast').classList.add('hidden');
+      initQuizData();
+      playGentleChime('select');
+      renderCurrentQuestion();
+      showSection(quizScreen);
+    });
+
+    // 一鍵複製測驗結果摘要（相容 iframe 環境）
+    document.getElementById('copyResultBtn').addEventListener('click', () => {
+      const textToCopy = document.getElementById('copySummaryPreview').textContent.trim();
+      const toast = document.getElementById('copyToast');
+
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = textToCopy;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.left = '-9999px';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+
+      try {
+        document.execCommand('copy');
+        toast.classList.remove('hidden');
+        playGentleChime('select');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3500);
+      } catch (err) {
+        toast.textContent = '請手動長按上方文字框進行複製';
+        toast.classList.remove('hidden');
+      } finally {
+        document.body.removeChild(tempTextArea);
+      }
+    });
+
+    // 音效切換按鈕
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔔' : '🔕';
+      document.getElementById('soundLabel').textContent = soundEnabled ? '樂音開啟' : '樂音靜音';
+      if (soundEnabled) playGentleChime('select');
+    });
+  </script>
+</body>
+</html>
